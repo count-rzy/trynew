@@ -114,7 +114,7 @@
 <body>
   <main class="card">
     <h1>Interactive Counter</h1>
-    <p>Tap plus or minus. Reset when you want a fresh start.</p>
+    <p>Tap plus or minus. Your count is saved in this browser.</p>
     <div class="count" id="value" aria-live="polite">0</div>
     <div class="controls">
       <button type="button" id="dec" aria-label="Decrease count">− Decrease</button>
@@ -124,27 +124,57 @@
   </main>
   <script>
     (function () {
+      var STORAGE_KEY = "trynew-counter";
       var valueEl = document.getElementById("value");
-      var count = 0;
+      var count = loadCount();
+
+      function loadCount() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw === null) {
+            return 0;
+          }
+          var parsed = Number(raw);
+          if (!Number.isFinite(parsed) || Math.trunc(parsed) !== parsed) {
+            return 0;
+          }
+          return parsed;
+        } catch (err) {
+          return 0;
+        }
+      }
+
+      function saveCount() {
+        try {
+          localStorage.setItem(STORAGE_KEY, String(count));
+        } catch (err) {
+          // Storage can be unavailable in private mode; keep working in memory.
+        }
+      }
 
       function render() {
         valueEl.textContent = String(count);
       }
 
-      document.getElementById("inc").addEventListener("click", function () {
-        count += 1;
+      function setCount(next) {
+        count = next;
+        saveCount();
         render();
+      }
+
+      document.getElementById("inc").addEventListener("click", function () {
+        setCount(count + 1);
       });
 
       document.getElementById("dec").addEventListener("click", function () {
-        count -= 1;
-        render();
+        setCount(count - 1);
       });
 
       document.getElementById("reset").addEventListener("click", function () {
-        count = 0;
-        render();
+        setCount(0);
       });
+
+      render();
     })();
   </script>
 </body>
