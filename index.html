@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter Demo</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121a2b;
+      --text: #e8eefc;
+      --muted: #93a4c7;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Segoe UI, system-ui, sans-serif;
+      background: radial-gradient(circle at top, #1a2744, var(--bg) 55%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .card {
+      width: min(100%, 28rem);
+      background: var(--panel);
+      border: 1px solid #243354;
+      border-radius: 1rem;
+      padding: 1.75rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    p {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+    }
+
+    .count {
+      font-size: clamp(3rem, 12vw, 4.5rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      margin: 0 0 1.5rem;
+      line-height: 1;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 0.7rem;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--accent);
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--accent-hover);
+      outline: none;
+    }
+
+    button.reset {
+      grid-column: 1 / -1;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid #33466d;
+    }
+
+    button.reset:hover,
+    button.reset:focus-visible {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: transparent;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.25rem;
+      }
+
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      button.reset {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Interactive Counter</h1>
+    <p>Tap plus or minus. Reset when you want a fresh start.</p>
+    <div class="count" id="value" aria-live="polite">0</div>
+    <div class="controls">
+      <button type="button" id="dec" aria-label="Decrease count">− Decrease</button>
+      <button type="button" id="inc" aria-label="Increase count">+ Increase</button>
+      <button type="button" class="reset" id="reset">Reset</button>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var valueEl = document.getElementById("value");
+      var count = 0;
+
+      function render() {
+        valueEl.textContent = String(count);
+      }
+
+      document.getElementById("inc").addEventListener("click", function () {
+        count += 1;
+        render();
+      });
+
+      document.getElementById("dec").addEventListener("click", function () {
+        count -= 1;
+        render();
+      });
+
+      document.getElementById("reset").addEventListener("click", function () {
+        count = 0;
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>
