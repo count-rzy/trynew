@@ -18,4 +18,4 @@ Then visit `http://localhost:8000`.
 
 - **Increase** adds 1 to the count.
 - **Decrease** subtracts 1 from the count.
-- **Reset** returns the count to 0.
+- **Reset** returns the count to 0.|
